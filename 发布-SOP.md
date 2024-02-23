@@ -43,7 +43,7 @@
 6. **运行端到端测试**
   > 如果有端到端测试，运行这些测试以模拟用户在真实环境中的操作，验证整个系统的功能性和稳定性。
 7. **修复问题**
-  > 如果发现了问题或bug，修复并确保问题被解决。在修复问题后，重复步骤 3 到 6，直到没有发现新的问题。
+  > 如果发现了问题或 bug，修复并确保问题被解决。在修复问题后，重复步骤 3 到 6，直到没有发现新的问题。
 8. **更新说明**
   > 确保所有必要的文档和注释已经更新，以反映最新的更改和功能。
 9. **二次确认**
@@ -51,14 +51,15 @@
 10. **标记新版本**
   ```bash
   # 标记新的语义化版本（也可以不带后缀执行，根据 prompt 选择版本）
-  lerna version <major | minor | patch>
-
-  # 标记新的 beta 版本
-  lerna version prerelease --dist-tag beta
+  lerna version <major | minor | patch | prerelease>
   ```
 11. **发布新版本**
   ```bash
+  # 发布为 latest
   lerna publish from-git
+
+  # 发布为 beta 版本，通常配合 lerna version prerelease --preid beta 使用
+  lerna publish from-git --dist-tag beta
   ```
 12. **更新依赖**
   > 调试端如果依赖了此次更新的子包，则前往调试端 [page-spy-web][page-spy-web] 仓库更新子包到最新版本，同时调试端标记新版本并发布；如果调试端不依赖此次更新的子包 
